@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plintra – Software voor het mkb</title>
+<meta name="description" content="Plintra bouwt software op maat en koppelingen voor het mkb. Plintra builds custom software and integrations for small and medium-sized businesses.">
+<style>
+  :root {
+    --ink: #1b1f24;
+    --muted: #5b636e;
+    --line: #e4e7eb;
+    --bg: #fbfaf7;
+    --card: #ffffff;
+    --accent: #1f4e79;
+    --accent-soft: #e8eef5;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.6;
+    font-size: 17px;
+  }
+
+  /* Language switching: show only the active language */
+  html[lang="nl"] [data-lang="en"],
+  html[lang="en"] [data-lang="nl"] { display: none !important; }
+
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+  header { border-bottom: 1px solid var(--line); background: var(--bg); }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+  .logo { font-weight: 700; font-size: 21px; letter-spacing: -0.02em; color: var(--ink); text-decoration: none; display: flex; align-items: center; gap: 10px; }
+  .logo-mark { width: 22px; height: 22px; display: grid; grid-template-rows: 1fr 1fr; gap: 3px; }
+  .logo-mark span { display: block; background: var(--accent); border-radius: 2px; }
+  .logo-mark span:first-child { width: 70%; margin: 0 auto; }
+  .header-right { display: flex; align-items: center; }
+  nav a { color: var(--muted); text-decoration: none; margin-left: 28px; font-size: 15px; }
+  nav a:hover { color: var(--ink); }
+  .lang-switch { margin-left: 28px; display: flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+  .lang-switch button { background: transparent; border: 0; padding: 5px 10px; font: inherit; font-size: 13px; font-weight: 600; color: var(--muted); cursor: pointer; }
+  .lang-switch button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+
+  .hero { padding: 96px 24px 80px; text-align: center; }
+  .hero h1 { font-size: clamp(34px, 5vw, 54px); line-height: 1.12; letter-spacing: -0.03em; max-width: 760px; margin: 0 auto; }
+  .hero p { margin: 22px auto 0; font-size: 20px; color: var(--muted); max-width: 640px; }
+  .btn { display: inline-block; margin-top: 34px; background: var(--accent); color: #fff; padding: 14px 26px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 16px; }
+  .btn:hover { background: #173d60; }
+  .btn-ghost { background: transparent; color: var(--accent); border: 1px solid var(--accent); margin-left: 12px; }
+  .btn-ghost:hover { background: var(--accent-soft); }
+
+  section { padding: 72px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 30px; letter-spacing: -0.02em; margin-bottom: 12px; text-align: center; }
+  .lead { color: var(--muted); max-width: 620px; margin: 0 auto 40px; text-align: center; }
+
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 28px; }
+  .card h3 { font-size: 19px; margin-bottom: 10px; }
+  .card p { color: var(--muted); font-size: 16px; }
+
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; counter-reset: step; }
+  .step { counter-increment: step; }
+  .step::before { content: counter(step); display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-weight: 700; margin-bottom: 14px; }
+  .step h3 { font-size: 17px; margin-bottom: 6px; }
+  .step p { color: var(--muted); font-size: 15px; }
+
+  /* Contact: left-aligned blue block */
+  .contact { background: var(--accent); color: #fff; border-top: none; }
+  .contact h2 { color: #fff; text-align: left; font-size: 24px; }
+  .contact .lead { color: #d3dfeb; text-align: left; margin: 0 0 24px; font-size: 16px; }
+  .contact-lines a { color: #fff; font-size: 16px; text-decoration: none; display: block; margin-bottom: 4px; }
+  .contact-lines a:hover { text-decoration: underline; }
+  .contact { padding: 56px 0; }
+  .contact .btn { background: #fff; color: var(--accent); margin-top: 20px; padding: 11px 22px; font-size: 15px; }
+  .contact .btn:hover { background: var(--accent-soft); }
+
+  footer { padding: 28px 0; font-size: 14px; color: var(--muted); }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+
+  @media (max-width: 820px) {
+    .grid { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr 1fr; }
+    nav { display: none; }
+    .hero { padding: 64px 24px 56px; }
+    .btn-ghost { margin-left: 8px; }
+  }
+  @media (max-width: 480px) {
+    .steps { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a href="#" class="logo" aria-label="Plintra">
+      <span class="logo-mark" aria-hidden="true"><span></span><span></span></span>
+      Plintra
+    </a>
+    <div class="header-right">
+      <nav>
+        <a href="#diensten"><span data-lang="nl">Diensten</span><span data-lang="en">Services</span></a>
+        <a href="#werkwijze"><span data-lang="nl">Werkwijze</span><span data-lang="en">How we work</span></a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Taal / Language">
+        <button type="button" data-set-lang="nl" aria-pressed="true">NL</button>
+        <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <h1>
+      <span data-lang="nl">Software op maat voor het mkb</span>
+      <span data-lang="en">Custom software for small and medium-sized businesses</span>
+    </h1>
+    <p>
+      <span data-lang="nl">Plintra bouwt webapplicaties, koppelingen en tools die handwerk en losse Excel-lijsten vervangen. Software die past bij hoe jouw bedrijf werkt, niet andersom.</span>
+      <span data-lang="en">Plintra builds web applications, integrations and tools that replace manual work and scattered spreadsheets. Software that fits how your business works, not the other way around.</span>
+    </p>
+    <a href="#contact" class="btn"><span data-lang="nl">Plan een kennismaking</span><span data-lang="en">Book an intro call</span></a>
+    <a href="#diensten" class="btn btn-ghost"><span data-lang="nl">Wat we doen</span><span data-lang="en">What we do</span></a>
+  </div>
+
+  <section id="diensten">
+    <div class="wrap">
+      <h2><span data-lang="nl">Wat we doen</span><span data-lang="en">What we do</span></h2>
+      <p class="lead">
+        <span data-lang="nl">Van een interne tool tot een koppeling tussen je systemen: we bouwen wat jouw bedrijf nodig heeft om tijd en fouten te besparen.</span>
+        <span data-lang="en">From an internal tool to a link between your systems: we build what your business needs to save time and avoid errors.</span>
+      </p>
+      <div class="grid">
+        <div class="card">
+          <h3><span data-lang="nl">Maatwerk applicaties</span><span data-lang="en">Custom applications</span></h3>
+          <p>
+            <span data-lang="nl">Webapplicaties en interne tools voor processen die nu nog op papier, in Excel of via e-mail lopen.</span>
+            <span data-lang="en">Web applications and internal tools for processes that still run on paper, in Excel or by email.</span>
+          </p>
+        </div>
+        <div class="card">
+          <h3><span data-lang="nl">Koppelingen</span><span data-lang="en">Integrations</span></h3>
+          <p>
+            <span data-lang="nl">Laat je systemen met elkaar praten, bijvoorbeeld je CRM met je boekhoudpakket, zodat je gegevens niet meer dubbel invoert.</span>
+            <span data-lang="en">Connect your systems, for example your CRM and your accounting software, so you stop entering the same data twice.</span>
+          </p>
+        </div>
+        <div class="card">
+          <h3><span data-lang="nl">Automatisering</span><span data-lang="en">Automation</span></h3>
+          <p>
+            <span data-lang="nl">Terugkerend handwerk automatiseren, zoals rapportages, facturen of het verwerken van documenten.</span>
+            <span data-lang="en">Automate recurring manual work, such as reports, invoices or document processing.</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="werkwijze">
+    <div class="wrap">
+      <h2><span data-lang="nl">Werkwijze</span><span data-lang="en">How we work</span></h2>
+      <p class="lead">
+        <span data-lang="nl">Kort, duidelijk en zonder verrassingen.</span>
+        <span data-lang="en">Short, clear and without surprises.</span>
+      </p>
+      <div class="steps">
+        <div class="step">
+          <h3><span data-lang="nl">Kennismaking</span><span data-lang="en">Intro call</span></h3>
+          <p>
+            <span data-lang="nl">Een vrijblijvend gesprek over je proces en waar het knelt.</span>
+            <span data-lang="en">A no-obligation conversation about your process and where it gets stuck.</span>
+          </p>
+        </div>
+        <div class="step">
+          <h3><span data-lang="nl">Voorstel</span><span data-lang="en">Proposal</span></h3>
+          <p>
+            <span data-lang="nl">Een helder voorstel met scope, planning en prijs.</span>
+            <span data-lang="en">A clear proposal with scope, timeline and price.</span>
+          </p>
+        </div>
+        <div class="step">
+          <h3><span data-lang="nl">Bouwen</span><span data-lang="en">Build</span></h3>
+          <p>
+            <span data-lang="nl">We bouwen in korte stappen, zodat je tussentijds kunt meekijken.</span>
+            <span data-lang="en">We build in short iterations, so you can follow along as it takes shape.</span>
+          </p>
+        </div>
+        <div class="step">
+          <h3><span data-lang="nl">Live &amp; support</span><span data-lang="en">Launch &amp; support</span></h3>
+          <p>
+            <span data-lang="nl">We zetten het live en blijven beschikbaar voor onderhoud.</span>
+            <span data-lang="en">We launch it and stay available for maintenance.</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <h2>
+        <span data-lang="nl">Benieuwd wat software voor jouw bedrijf kan doen?</span>
+        <span data-lang="en">Curious what software could do for your business?</span>
+      </h2>
+      <p class="lead">
+        <span data-lang="nl">Stuur een mailtje of bel. We denken graag vrijblijvend mee.</span>
+        <span data-lang="en">Send an email or give us a call. We're happy to think along, no strings attached.</span>
+      </p>
+      <div class="contact-lines">
+        <a href="mailto:nuur@plintra.nl">nuur@plintra.nl</a>
+        <a href="tel:+31684057128">+31 6 84 05 71 28</a>
+      </div>
+      <a href="mailto:nuur@plintra.nl?subject=Kennismaking%20Plintra" class="btn" data-lang="nl">Mail ons</a>
+      <a href="mailto:nuur@plintra.nl?subject=Intro%20call%20Plintra" class="btn" data-lang="en">Email us</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 Plintra · <span data-lang="nl">Software voor het mkb</span><span data-lang="en">Software for SMEs</span></span>
+    <span>Rotterdam · KvK 92823262</span>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var meta = {
+      nl: { title: "Plintra – Software voor het mkb" },
+      en: { title: "Plintra – Custom software for SMEs" }
+    };
+
+    function setLang(lang) {
+      if (!meta[lang]) lang = "nl";
+      document.documentElement.lang = lang;
+      document.title = meta[lang].title;
+      var buttons = document.querySelectorAll("[data-set-lang]");
+      for (var i = 0; i < buttons.length; i++) {
+        buttons[i].setAttribute("aria-pressed", buttons[i].getAttribute("data-set-lang") === lang ? "true" : "false");
+      }
+      try { localStorage.setItem("plintra-lang", lang); } catch (e) {}
+    }
+
+    var saved = null;
+    try { saved = localStorage.getItem("plintra-lang"); } catch (e) {}
+    var browser = (navigator.language || "nl").toLowerCase();
+    setLang(saved || (browser.indexOf("nl") === 0 ? "nl" : "en"));
+
+    var buttons = document.querySelectorAll("[data-set-lang]");
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].addEventListener("click", function () {
+        setLang(this.getAttribute("data-set-lang"));
+      });
+    }
+  })();
+</script>
+
+</body>
+</html>
